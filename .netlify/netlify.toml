@@ -1,0 +1,35 @@
+plugins = []
+functionsDirectory = "/Volumes/SSD - GC_PR/Doctor Outreach/germany-landing/publish/web/netlify/functions"
+functionsDirectoryOrigin = "config-v1"
+headers = []
+redirects = []
+
+[dev]
+port = 8888.0
+framework = "#static"
+publish = "web/public"
+
+[functions]
+
+[functions."*"]
+included_files = ["dashboard/prototype-ceo-v2.html", "search/config.json"]
+node_bundler = "esbuild"
+
+[build]
+publish = "/Volumes/SSD - GC_PR/Doctor Outreach/germany-landing/publish/web/public"
+publishOrigin = "config"
+functions = "/Volumes/SSD - GC_PR/Doctor Outreach/germany-landing/publish/web/netlify/functions"
+
+[build.environment]
+
+[build.processing]
+
+[build.processing.css]
+
+[build.processing.html]
+
+[build.processing.images]
+
+[build.processing.js]
+
+[build.services]

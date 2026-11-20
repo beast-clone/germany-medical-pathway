@@ -453,3 +453,11 @@ dialog{overflow:auto;overscroll-behavior:contain}
 .dd-opt[aria-selected="true"]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
 #reg .field-label{font-weight:600;font-size:15px}
 #reg div.field[hidden]{display:none}
+
+/* ---------- WhatsApp chat button ---------- */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:30;display:inline-flex;align-items:center;gap:10px;background:#1f8f4e;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px 12px 14px;border-radius:999px;box-shadow:0 10px 28px rgba(16,24,20,.28);transition:transform .2s ease,background .2s ease}
+.wa-float:hover{background:#18763f;transform:translateY(-2px)}
+.wa-float:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wa-link{color:var(--ink);font-weight:600}
+@media(max-width:760px){.wa-float{right:14px;bottom:14px;padding:13px}.wa-float span{display:none}}
+dialog[open] ~ .wa-float{display:none}
