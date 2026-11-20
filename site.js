@@ -59,18 +59,16 @@ function openForm(session){
 
       <fieldset class="field">
         <legend>What is your current stage?</legend>
-        ${choices('stage', [['MBBS student','MBBS student'],['Doing internship','Doing internship'],['MBBS graduate','MBBS graduate (internship completed)']])}
+        ${choices('stage', [['MBBS student','MBBS student'],['MBBS graduate','MBBS graduate']])}
       </fieldset>
 
-      <fieldset class="field" data-show="graduate" hidden>
-        <legend>Where did you complete your MBBS?</legend>
-        ${choices('mbbs_from', [['India','In India (Indian medical graduate)'],['Outside India','Outside India (foreign medical graduate, FMG/IMG)']])}
-      </fieldset>
-
-      <fieldset class="field" data-show="indian-grad" hidden>
-        <legend>Do you have Indian medical registration (NMC / State Medical Council licence)?</legend>
-        ${choices('registration', [['Yes','Yes'],['No / In progress','No / In progress']])}
-      </fieldset>
+      <label class="field" data-show="graduate" hidden>Where did you complete your MBBS?
+        <select name="mbbs_from" required>
+          <option value="">Select</option>
+          <option value="India">India</option>
+          <option value="Outside India">Outside India (FMG / IMG)</option>
+        </select>
+      </label>
 
       <label class="field" data-show="eligible"><span>Any question for us? <span class="opt">(optional)</span></span>
         <textarea name="query" rows="3" placeholder="e.g. How long does B2 take? Can I join while working?"></textarea>
@@ -86,13 +84,13 @@ function openForm(session){
   const val = n => (form.querySelector(`[name="${n}"]:checked`) || {}).value;
   const show = (key, on) => form.querySelectorAll(`[data-show="${key}"]`).forEach(el => {
     el.hidden = !on;
-    el.querySelectorAll('input,textarea').forEach(i => { i.disabled = !on; if (!on && (i.type === 'radio' || i.type === 'checkbox')) i.checked = false; });
+    el.querySelectorAll('input,textarea,select').forEach(i => { i.disabled = !on; if (!on && (i.type === 'radio' || i.type === 'checkbox')) i.checked = false; if (!on && i.tagName === 'SELECT') i.value = ''; });
   });
   function update(){
     const grad = val('stage') === 'MBBS graduate';
-    const fmg = grad && val('mbbs_from') === 'Outside India';
+    const from = form.querySelector('[name="mbbs_from"]').value;
+    const fmg = grad && from === 'Outside India';
     show('graduate', grad);
-    show('indian-grad', grad && val('mbbs_from') === 'India');
     show('eligible', !fmg);
     document.getElementById('reg-submit').innerHTML = (fmg ? 'Submit' : 'Register free') + ' <span class="dot"></span>';
   }
@@ -171,7 +169,7 @@ function openForm(session){
     const res = await post(REG_URL, {
       session: chosen || '', first_name: fd.get('first_name').trim(), last_name: fd.get('last_name').trim(),
       email: fd.get('email').trim(), phone: digits10(fd.get('phone')),
-      stage: fd.get('stage') || '', mbbs_from: fd.get('mbbs_from') || '', registration: fd.get('registration') || '',
+      stage: fd.get('stage') || '', mbbs_from: fd.get('mbbs_from') || '', registration: '',
       query: (fd.get('query') || '').trim(), consent: fd.get('consent') ? 'yes' : '',
       wa_token: token.value, page: location.href.split('?')[0]
     });
