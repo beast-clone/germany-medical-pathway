@@ -62,7 +62,7 @@ function openForm(session){
         ${choices('stage', [['MBBS student','MBBS student'],['MBBS graduate','MBBS graduate']])}
       </fieldset>
 
-      <label class="field" data-show="graduate" hidden>Where did you complete your MBBS?
+      <label class="field" data-show="mbbs" hidden><span data-from-q>Where did you complete your MBBS?</span>
         <select name="mbbs_from" required>
           <option value="">Select</option>
           <option value="India">India</option>
@@ -88,9 +88,11 @@ function openForm(session){
   });
   function update(){
     const grad = val('stage') === 'MBBS graduate';
+    const stage = val('stage');
     const from = form.querySelector('[name="mbbs_from"]').value;
-    const fmg = grad && from === 'Outside India';
-    show('graduate', grad);
+    const fmg = !!stage && from === 'Outside India';
+    show('mbbs', !!stage);
+    form.querySelector('[data-from-q]').textContent = stage === 'MBBS student' ? 'Where are you studying MBBS?' : 'Where did you complete your MBBS?';
     show('eligible', !fmg);
     document.getElementById('reg-submit').innerHTML = (fmg ? 'Submit' : 'Register free') + ' <span class="dot"></span>';
   }
@@ -163,7 +165,7 @@ function openForm(session){
     err.hidden = true;
     const fd = new FormData(form);
     const chosen = session || fd.get('session');
-    const fmg = fd.get('stage') === 'MBBS graduate' && fd.get('mbbs_from') === 'Outside India';
+    const fmg = fd.get('mbbs_from') === 'Outside India';
     const submit = document.getElementById('reg-submit');
     submit.disabled = true; submit.innerHTML = 'Registering… <span class="dot"></span>';
     const res = await post(REG_URL, {
@@ -183,7 +185,7 @@ function openForm(session){
     box.innerHTML = closeBtn + (fmg ? `
       <span class="eyebrow">Thank you</span>
       <h2 id="form-title">Thank you for your interest, ${first}.</h2>
-      <p class="intro">This programme is currently open only to doctors who completed their MBBS in India. We'll let you know if this changes.</p>
+      <p class="intro">This programme is currently open only to medical students and doctors whose MBBS is from India. We'll let you know if this changes.</p>
       <button type="button" class="btn btn-dark" style="justify-self:start" onclick="document.getElementById('form-dialog').close()">Back to the page <span class="dot"></span></button>` : `
       <span class="eyebrow">You're in</span>
       <h2 id="form-title">You're registered, ${first}.</h2>
