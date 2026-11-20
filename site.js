@@ -62,13 +62,13 @@ function openForm(session){
         ${choices('stage', [['MBBS student','MBBS student'],['MBBS graduate','MBBS graduate']])}
       </fieldset>
 
-      <label class="field" data-show="mbbs" hidden><span data-from-q>Where did you complete your MBBS?</span>
+      <div class="field" data-show="mbbs" hidden><span class="field-label" id="from-q" data-from-q>Where did you complete your MBBS?</span>
         <select name="mbbs_from" required>
           <option value="">Select</option>
           <option value="India">India</option>
           <option value="Outside India">Outside India (FMG / IMG)</option>
         </select>
-      </label>
+      </div>
 
       <label class="field" data-show="eligible"><span>Any question for us? <span class="opt">(optional)</span></span>
         <textarea name="query" rows="3" placeholder="e.g. How long does B2 take? Can I join while working?"></textarea>
@@ -98,6 +98,53 @@ function openForm(session){
   }
   form.addEventListener('change', update);
   update();
+
+  // --- themed dropdown (replaces the browser's own select menu; the real <select> stays for the value) ---
+  form.querySelectorAll('select').forEach(sel => {
+    const wrap = document.createElement('div'); wrap.className = 'dd';
+    sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(sel);
+    sel.classList.add('dd-native'); sel.tabIndex = -1;
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'dd-btn';
+    const q = wrap.closest('.field') && wrap.closest('.field').querySelector('.field-label');
+    if (q) { btn.setAttribute('aria-labelledby', q.id); }
+    btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+    const list = document.createElement('ul'); list.className = 'dd-list'; list.setAttribute('role', 'listbox'); list.hidden = true;
+    const opts = [...sel.options].filter(o => o.value);
+    list.innerHTML = opts.map((o, i) => `<li role="option" class="dd-opt" data-i="${i}" aria-selected="false"><span>${esc(o.textContent)}</span></li>`).join('');
+    wrap.appendChild(btn); wrap.appendChild(list);
+    let active = -1;
+    const paint = () => {
+      const cur = opts.findIndex(o => o.value === sel.value);
+      btn.innerHTML = `<span class="${cur < 0 ? 'dd-ph' : ''}">${cur < 0 ? 'Select' : esc(opts[cur].textContent)}</span>`;
+      list.querySelectorAll('.dd-opt').forEach((li, i) => { li.setAttribute('aria-selected', i === cur); li.classList.toggle('is-active', i === active); });
+      btn.disabled = sel.disabled;
+    };
+    const open = () => { list.hidden = false; btn.setAttribute('aria-expanded', 'true'); wrap.classList.add('open'); active = Math.max(0, opts.findIndex(o => o.value === sel.value)); paint(); };
+    const close = () => { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); wrap.classList.remove('open'); active = -1; paint(); };
+    const choose = i => { sel.value = opts[i].value; sel.dispatchEvent(new Event('change', { bubbles: true })); close(); btn.focus(); };
+    btn.addEventListener('click', () => list.hidden ? open() : close());
+    list.addEventListener('mousedown', e => e.preventDefault());
+    list.addEventListener('click', e => { const li = e.target.closest('.dd-opt'); if (li) choose(+li.dataset.i); });
+    list.addEventListener('mousemove', e => { const li = e.target.closest('.dd-opt'); if (li && +li.dataset.i !== active) { active = +li.dataset.i; paint(); } });
+    btn.addEventListener('keydown', e => {
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
+        e.preventDefault();
+        if (list.hidden) { open(); return; }
+        if (e.key === 'ArrowDown') active = Math.min(opts.length - 1, active + 1);
+        else if (e.key === 'ArrowUp') active = Math.max(0, active - 1);
+        else { choose(active); return; }
+        paint();
+      } else if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); e.stopPropagation(); close(); }
+      else if (e.key === 'Tab') close();
+    });
+    btn.addEventListener('blur', () => setTimeout(() => { if (!wrap.contains(document.activeElement)) close(); }, 120));
+    sel.addEventListener('change', paint);
+    sel.addEventListener('invalid', () => btn.classList.add('is-invalid'));
+    sel.addEventListener('change', () => btn.classList.remove('is-invalid'));
+    sel.focus = () => btn.focus();          // so "please answer" errors focus the themed control
+    new MutationObserver(paint).observe(sel, { attributes: true, attributeFilter: ['disabled'] });
+    paint();
+  });
 
   // --- WhatsApp verification ---
   const phone = form.querySelector('#reg-phone'), sendBtn = form.querySelector('[data-otp-send]');

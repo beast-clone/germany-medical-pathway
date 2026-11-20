@@ -434,3 +434,22 @@ dialog{overflow:auto;overscroll-behavior:contain}
 /* dropdown in the Register form */
 #reg select{font:inherit;font-weight:400;font-size:16px;padding:12px 40px 12px 14px;border-radius:14px;border:1px solid var(--line);background-color:var(--bg);color:var(--ink);width:100%;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat}
 #reg label.field[hidden]{display:none}
+
+/* ---------- themed dropdown ---------- */
+.dd{position:relative}
+.dd-native{position:absolute!important;inset:0;width:100%!important;height:100%!important;opacity:0;pointer-events:none;border:0!important}
+.dd-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;font:inherit;font-weight:500;font-size:16px;text-align:left;padding:12px 14px 12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.dd-btn::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.dd.open .dd-btn{border-color:var(--ink);background:#fff}
+.dd.open .dd-btn::after{transform:translateY(2px) rotate(-135deg)}
+.dd-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dd-btn.is-invalid{border-color:var(--accent)}
+.dd-ph{color:var(--muted);font-weight:400}
+.dd-list{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(17,17,17,.12),0 2px 6px rgba(17,17,17,.06)}
+.dd-list[hidden]{display:none}
+.dd-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:11px;font-weight:500;font-size:15.5px;cursor:pointer;color:var(--ink)}
+.dd-opt.is-active{background:var(--bg)}
+.dd-opt[aria-selected="true"]{font-weight:600}
+.dd-opt[aria-selected="true"]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+#reg .field-label{font-weight:600;font-size:15px}
+#reg div.field[hidden]{display:none}
