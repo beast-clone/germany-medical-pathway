@@ -25,8 +25,9 @@ async function post(url, data){
 const digits10 = v => { let d = String(v || '').replace(/\D/g, ''); if (d.length === 12 && d.startsWith('91')) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); return d; };
 
 function openForm(session){
+  try { if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', { content_name: session || 'Germany session' }); } catch (e) {}
   box.innerHTML = closeBtn + `
-    <span class="eyebrow">Register free</span>
+    <span class="eyebrow">Register for a free session</span>
     <h2 id="form-title">Save your seat.</h2>
     ${session
       ? `<p class="chosen-session">Registering for <b>${esc(session)}</b></p><input type="hidden" name="session" form="reg" value="${esc(session)}">`
@@ -77,7 +78,7 @@ function openForm(session){
       <label class="consent" data-show="eligible"><input type="checkbox" name="consent" required> <span>I agree to GooCampus contacting me about the Germany pathway by phone, WhatsApp and email.</span></label>
 
       <p class="form-error" role="alert" hidden></p>
-      <button type="submit" class="btn btn-dark" id="reg-submit">Register free <span class="dot"></span></button>
+      <button type="submit" class="btn btn-dark" id="reg-submit">Register for the session <span class="dot"></span></button>
     </form>`;
 
   const form = document.getElementById('reg');
@@ -94,7 +95,7 @@ function openForm(session){
     show('mbbs', !!stage);
     form.querySelector('[data-from-q]').textContent = stage === 'MBBS student' ? 'Where are you studying MBBS?' : 'Where did you complete your MBBS?';
     show('eligible', !fmg);
-    document.getElementById('reg-submit').innerHTML = (fmg ? 'Submit' : 'Register free') + ' <span class="dot"></span>';
+    document.getElementById('reg-submit').innerHTML = (fmg ? 'Submit' : 'Register for the session') + ' <span class="dot"></span>';
   }
   form.addEventListener('change', update);
   update();
@@ -229,6 +230,7 @@ function openForm(session){
       return;
     }
     const first = esc(fd.get('first_name').trim());
+    try { if (typeof fbq === 'function' && !fmg) fbq('track', 'Lead', { content_name: chosen || 'Germany session', content_category: 'Germany pathway' }); } catch (e) {}
     box.innerHTML = closeBtn + (fmg ? `
       <span class="eyebrow">Thank you</span>
       <h2 id="form-title">Thank you for your interest, ${first}.</h2>

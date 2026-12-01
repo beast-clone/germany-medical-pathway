@@ -27,7 +27,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261120r">
+<link rel="stylesheet" href="styles.css?v=20261201a">
+<!-- Meta Pixel (GooCampus Edu Event Data pixel, same as the other GooCampus landing pages) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1387753849107574');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1387753849107574&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 
@@ -40,7 +47,7 @@
       <a href="#faq">FAQ</a>
       <a href="programme.html">Programme &amp; fees</a>
     </nav>
-    <button type="button" class="btn btn-dark" data-open-form>Register free <span class="dot"></span></button>
+    <button type="button" class="btn btn-dark" data-open-form>Register for the session <span class="dot"></span></button>
   </div>
 </header>
 
@@ -52,7 +59,7 @@
       <div class="hero-top">
         <div class="hero-aside">
           <p>Guidance from German language to licensing and career preparation.</p>
-          <a href="#session" class="btn btn-light">Join a free session <span class="dot"></span></a>
+          <a href="#session" class="btn btn-light">Join the Q&amp;A session <span class="dot"></span></a>
         </div>
       </div>
       <div class="hero-bottom">
@@ -102,6 +109,37 @@
     </div>
   </section>
 
+  <!-- PATHWAY — brochure pages 2–3 -->
+  <section id="pathway">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Your pathway</span>
+        <h2>Your route to Germany. From permission to practice.</h2>
+      </div>
+      <div class="route" id="route">
+        <svg class="route-svg" aria-hidden="true"><defs><linearGradient id="routeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#ff9933"/><stop offset=".33" stop-color="#ff9933"/><stop offset=".45" stop-color="#d4202a"/><stop offset="1" stop-color="#ffce00"/></linearGradient></defs><path class="route-bg"/><path class="route-fg" stroke="url(#routeGrad)"/></svg>
+        <div class="zone-label rv"><span class="flag flag-in" aria-hidden="true"></span>In India</div>
+        <ol class="stops">
+        <li class="stop l rv"><span class="pin">01</span><div class="stop-card"><h3>Personal assessment</h3><p>Agree your goals and pathway plan.</p></div></li>
+        <li class="stop r rv"><span class="pin">02</span><div class="stop-card"><h3>German A1–B2 in India</h3><p>Train online from India while your documents, recognition and licence applications progress in parallel.</p></div></li>
+        <li class="stop l rv"><span class="pin">03</span><div class="stop-card"><h3>Visa preparation and travel</h3><p>Clear the programme fee before visa preparation. Travel once your visa is issued.</p></div></li>
+        </ol>
+        <div class="flight rv" aria-hidden="true"><span class="plane">✈</span><span>India → Germany</span></div>
+        <div class="zone-label rv"><span class="flag flag-de" aria-hidden="true"></span>In Germany</div>
+        <ol class="stops" start="4">
+        <li class="stop r rv"><span class="pin">04</span><div class="stop-card"><h3>Pass FSP</h3><p>The C1-level medical German exam for communicating with patients and colleagues.</p></div></li>
+        <li class="stop l rv"><span class="pin">05</span><div class="stop-card"><h3>Apply for Berufserlaubnis</h3><p>A temporary, restricted medical permit, where available and approved.</p></div></li>
+        <li class="stop r rv"><span class="pin">06</span><div class="stop-card"><h3>Medical work under your permit</h3><p>Apply for suitable doctor roles. Start work only when your medical permit and immigration conditions allow it.</p></div></li>
+        <li class="stop l rv"><span class="pin">07</span><div class="stop-card"><h3>Pass KP, where required</h3><p>Kenntnisprüfung: the medical-knowledge exam.</p></div></li>
+        <li class="stop r rv"><span class="pin">08</span><div class="stop-card"><h3>Receive Approbation</h3><p>Your full medical licence, after all licensing requirements are met.</p></div></li>
+        <li class="stop l rv"><span class="pin">09</span><div class="stop-card"><h3>Paid specialty training</h3><p>Complete recognised training and the final exam to become a specialist.</p></div></li>
+        </ol>
+        <div class="route-end rv" aria-hidden="true">Specialist</div>
+      </div>
+      <p class="path-note rv">Steps 5–6 depend on state approval and your case. Applications may overlap. Temporary-permit work does not automatically count towards specialty training.</p>
+    </div>
+  </section>
+
   <!-- SESSIONS — from the "Germany Pathway Launch" carousel, slide 7 -->
   <section id="session" class="session">
     <div class="wrap">
@@ -119,7 +157,7 @@
             <li>5:00 to 5:30 PM IST · 30 minutes</li>
           </ul>
           <p class="tagline">Starting from zero? Begin here.</p>
-          <button type="button" class="btn btn-dark" data-open-form data-session="A1 German Introductory Class · Friday 27 November · 5:00–5:30 PM IST">Register free <span class="dot"></span></button>
+          <button type="button" class="btn btn-dark" data-open-form data-session="A1 German Introductory Class · Friday 27 November · 5:00–5:30 PM IST">Register for the session <span class="dot"></span></button>
         </article>
         <article class="sess rv">
           <span class="lvl lvl-b1">B1</span>
@@ -129,7 +167,7 @@
             <li>5:00 to 5:30 PM IST · 30 minutes</li>
           </ul>
           <p class="tagline">Already learning German? Join this one.</p>
-          <button type="button" class="btn btn-dark" data-open-form data-session="B1 German Introductory Class · Wednesday 2 December · 5:00–5:30 PM IST">Register free <span class="dot"></span></button>
+          <button type="button" class="btn btn-dark" data-open-form data-session="B1 German Introductory Class · Wednesday 2 December · 5:00–5:30 PM IST">Register for the session <span class="dot"></span></button>
         </article>
       </div>
       <p class="sess-foot rv">Online sessions · <a href="programme.html">See the full programme &amp; fees →</a></p>
@@ -176,7 +214,7 @@
       <h2>Your next chapter starts here.</h2>
       <p>Share your medical qualification, internship status, Indian medical registration and German level. Your answers help us prepare for a conversation about programme fit.</p>
       <div class="final-actions">
-        <button type="button" class="btn btn-light" data-open-form>Register free <span class="dot"></span></button>
+        <button type="button" class="btn btn-light" data-open-form>Register for the session <span class="dot"></span></button>
       </div>
     </div>
   </section>
@@ -199,6 +237,6 @@
   <div class="dlg" id="form-content"></div>
 </dialog>
 
-<script src="site.js?v=20261120r"></script>
+<script src="site.js?v=20261201a"></script>
 </body>
 </html>
