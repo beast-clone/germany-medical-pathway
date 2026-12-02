@@ -1,3 +1,17 @@
+// Where the visitor came from (ad tags, Facebook click id, referrer). First visit wins for 30 days.
+const SRC = (() => {
+  const KEY = 'gc_de_src', now = Date.now();
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (saved && now - (saved.t || 0) > 30 * 864e5) saved = null;
+  const q = new URLSearchParams(location.search);
+  const cur = { utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '',
+    utm_content: q.get('utm_content') || '', fbclid: q.get('fbclid') || '',
+    referrer: document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer.slice(0, 200) : '' };
+  const hasNew = cur.utm_source || cur.utm_campaign || cur.fbclid;
+  if (hasNew || (!saved && cur.referrer)) { saved = Object.assign({ t: now }, cur); try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+  return saved || cur;
+})();
 const dlg = document.getElementById('form-dialog');
 const box = document.getElementById('form-content');
 const closeBtn = '<button type="button" class="close" aria-label="Close registration form" onclick="document.getElementById(\'form-dialog\').close()">×</button>';
@@ -49,7 +63,7 @@ const spaced = d => d.replace(/(\d{3,5})(?=(\d{3,5})$)/, '$1 ');
 
 function openForm(session){
   box.innerHTML = closeBtn + `
-    <span class="eyebrow">Register for a free session</span>
+    <span class="eyebrow">Register free</span>
     <h2 id="form-title">Save your seat.</h2>
     ${session
       ? `<p class="chosen-session">${isBatch(session) ? 'Joining the <b>Germany Career Pathway batch · starts 11 December</b>' : 'Registering for <b>' + esc(session) + '</b>'}</p><input type="hidden" name="session" form="reg" value="${esc(session)}">`
@@ -107,7 +121,7 @@ function openForm(session){
       <label class="consent" data-show="eligible"><input type="checkbox" name="consent" required> <span>I agree to GooCampus contacting me about the Germany pathway by phone, WhatsApp and email.</span></label>
 
       <p class="form-error" role="alert" hidden></p>
-      <button type="submit" class="btn btn-dark" id="reg-submit">Register for the session <span class="dot"></span></button>
+      <button type="submit" class="btn btn-dark" id="reg-submit">Register free <span class="dot"></span></button>
     </form>`;
 
   const form = document.getElementById('reg');
@@ -124,7 +138,7 @@ function openForm(session){
     show('mbbs', !!stage);
     form.querySelector('[data-from-q]').textContent = stage === 'MBBS student' ? 'Where are you studying MBBS?' : 'Where did you complete your MBBS?';
     show('eligible', !fmg);
-    document.getElementById('reg-submit').innerHTML = (fmg ? 'Submit' : 'Register for the session') + ' <span class="dot"></span>';
+    document.getElementById('reg-submit').innerHTML = (fmg ? 'Submit' : 'Register free') + ' <span class="dot"></span>';
   }
   form.addEventListener('change', update);
   update();
@@ -305,7 +319,9 @@ function openForm(session){
       email: fd.get('email').trim(), country: country.iso, phone: nationalNumber(country, fd.get('phone')),
       stage: fd.get('stage') || '', mbbs_from: fd.get('mbbs_from') || '', registration: '',
       query: (fd.get('query') || '').trim(), consent: fd.get('consent') ? 'yes' : '',
-      wa_token: token.value, page: location.href.split('?')[0]
+      wa_token: token.value, page: location.href.split('?')[0],
+      utm_source: SRC.utm_source || '', utm_medium: SRC.utm_medium || '', utm_campaign: SRC.utm_campaign || '',
+      utm_content: SRC.utm_content || '', fbclid: SRC.fbclid ? 'yes' : '', referrer: SRC.referrer || ''
     });
     if (!res.ok) {
       submit.disabled = false; update();

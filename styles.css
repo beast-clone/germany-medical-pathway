@@ -518,3 +518,32 @@ button.batch-banner-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px 
 .batch-cta{background:var(--accent);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;letter-spacing:.04em;margin-left:6px;white-space:nowrap}
 button.batch-banner-fees{display:flex}
 .tagline{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:21px}
+
+/* Pricing table — 3 plans (A1 batch, mentorship, package deposit) */
+.ptable{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.pcol{background:var(--paper);border-radius:var(--radius);padding:clamp(24px,2.6vw,34px);display:flex;flex-direction:column;gap:0;border:1px solid transparent;position:relative}
+.pcol .ptag{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.08em;border-radius:999px;padding:6px 12px;background:var(--accent-soft);color:var(--accent)}
+.pcol h3{font-size:clamp(22px,2vw,26px);font-weight:500;letter-spacing:-.02em;margin:18px 0 6px}
+.pcol .pdesc{color:var(--muted);font-size:15px;min-height:3.2em}
+.pcol .pprice{font-size:clamp(46px,4.6vw,64px);font-weight:500;letter-spacing:-.05em;line-height:1;margin-top:22px}
+.pcol .pgst{margin-top:8px;font-size:15px;color:var(--muted)}
+.pcol .btn{margin-top:22px;justify-content:space-between}
+.pcol ul{list-style:none;margin:26px 0 0;padding:22px 0 0;border-top:1px solid var(--line);display:grid;gap:12px}
+.pcol li{position:relative;padding-left:28px;font-size:15px;line-height:1.45}
+.pcol li::before{content:"";position:absolute;left:0;top:3px;width:17px;height:17px;border-radius:50%;background:var(--accent-soft)}
+.pcol li::after{content:"";position:absolute;left:6px;top:7px;width:5px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pcol .pnote{margin-top:auto;padding-top:22px;font-size:13.5px;color:var(--muted)}
+.pcol.featured{background:var(--ink);color:#fff}
+.pcol.featured .ptag{background:var(--accent);color:#fff}
+.pcol.featured .pdesc,.pcol.featured .pgst,.pcol.featured .pnote{color:rgba(255,255,255,.72)}
+.pcol.featured ul{border-color:rgba(255,255,255,.16)}
+.pcol.featured li::before{background:rgba(255,255,255,.14)}
+.pcol.featured li::after{border-color:#fff}
+.pcol .pbadge{position:absolute;top:clamp(24px,2.6vw,34px);right:clamp(24px,2.6vw,34px);font-size:12px;font-weight:600;color:#fff;opacity:.8}
+@media(max-width:980px){.ptable{grid-template-columns:1fr}.pcol .pdesc{min-height:0}}
+
+.pcol .pfull{margin-top:20px;border-radius:18px;padding:18px;background:var(--accent);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.pcol .pfull span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.pcol .pfull strong{font-size:clamp(34px,3.4vw,46px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.pcol .plabel{margin-top:20px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.pcol .plabel + .pprice{margin-top:6px}

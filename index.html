@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Fraunces:ital,wght@1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130a">
+<link rel="stylesheet" href="styles.css?v=20261202r">
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -51,7 +51,7 @@ fbq('init','1387753849107574');fbq('track','PageView');
       <a href="#faq">FAQ</a>
       <a href='/programme'>Programme &amp; fees</a>
     </nav>
-    <button type="button" class="btn btn-dark" data-open-form>Register for the session <span class="dot"></span></button>
+    <button type="button" class="btn btn-dark" data-open-form>Register free <span class="dot"></span></button>
   </div>
 </header>
 
@@ -63,7 +63,7 @@ fbq('init','1387753849107574');fbq('track','PageView');
       <div class="hero-top">
         <div class="hero-aside">
           <p>Guidance from German language to licensing and career preparation.</p>
-          <a href="#session" class="btn btn-light">Join the Q&amp;A session <span class="dot"></span></a>
+          <a href="#session" class="btn btn-light">Join a free session <span class="dot"></span></a>
         </div>
       </div>
       <div class="hero-bottom">
@@ -183,7 +183,7 @@ fbq('init','1387753849107574');fbq('track','PageView');
           </ul>
           <p>Have questions about pursuing your medical career in Germany? Join our experts from India and Germany for a live interactive session. Understand the process, clarify your doubts and discover your pathway to Germany.</p>
           <p class="tagline">Your Germany journey starts with the right guidance.</p>
-          <button type="button" class="btn btn-dark" data-open-form data-session="Meet Our Experts: Live Q&amp;A · Thursday 3 December 2026">Register for the session <span class="dot"></span></button>
+          <button type="button" class="btn btn-dark" data-open-form data-session="Meet Our Experts: Live Q&amp;A · Thursday 3 December 2026">Register free <span class="dot"></span></button>
         </article>
         <!-- A1 class took place on Fri 27 Nov: small greyed-out "completed" strip, registration closed. -->
         <div class="sess-done rv" aria-label="A1 German Introductory Class, completed">
@@ -214,6 +214,51 @@ fbq('init','1387753849107574');fbq('track','PageView');
   </section>
 
   <!-- FAQ — short + expanded answers -->
+  <!-- PLANS — pricing table (A1 batch, mentorship, package deposit); payment on /book -->
+  <section id="book" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Plans and pricing</span>
+        <h2>Choose how you <span class="accent-word">start.</span></h2>
+        <p class="lead">Begin with German, get personal guidance, or book your slot in the full €14,000 package. All prices plus 18% GST.</p>
+      </div>
+      <div class="ptable">
+        <div class="pcol rv" id="plan-a1">
+          <span class="ptag">A1 BATCH</span>
+          <h3>German A1 batch</h3>
+          <p class="pdesc">Start German online from India, the first level of the pathway.</p>
+          <div class="pprice">₹25,000</div>
+          <p class="pgst">+ 18% GST · ₹29,500 total</p>
+          <a class="btn btn-dark" href="/book#plan-a1" >Join the A1 batch <span class="dot"></span></a>
+          <ul><li>75 hours of live online A1 coaching</li><li>About three months, fully online from India</li><li>Continue to A2 and the full package when ready</li></ul>
+          <p class="pnote">A1 batch only. The package fee is separate.</p>
+        </div>
+        <div class="pcol rv" id="plan-mentor">
+          <span class="ptag">MENTORSHIP</span>
+          <h3>Germany mentorship</h3>
+          <p class="pdesc">Personal guidance on your Germany pathway before you commit.</p>
+          <div class="pprice">₹10,000</div>
+          <p class="pgst">+ 18% GST · ₹11,800 total</p>
+          <a class="btn btn-dark" href="/book#plan-mentor" >Book mentorship <span class="dot"></span></a>
+          <ul><li>Personal assessment of your goals and eligibility</li><li>Documents, recognition, Approbation, FSP and visa explained for your case</li><li>Guidance from our team and doctors working in Germany</li></ul>
+          <p class="pnote">Mentorship only. The package fee is separate.</p>
+        </div>
+        <div class="pcol rv featured" id="plan-full"><span class="pbadge">Full package</span>
+          <span class="ptag">€14,000 GERMANY PACKAGE</span>
+          <h3>Slot booking fee</h3>
+          <p class="pdesc">Confirm your slot in the full Germany package with a booking fee.</p>
+          <div class="pfull"><span>Full package</span><strong>€14,000</strong></div>
+          <p class="plabel">Pay today to confirm your slot</p>
+          <div class="pprice">₹25,000</div>
+          <p class="pgst">+ 18% GST · ₹29,500 total</p>
+          <a class="btn btn-light" href="/book#plan-full" >Book your slot <span class="dot"></span></a>
+          <ul><li>German A1 to B2 in India (305 hours) and nine weeks of FSP preparation</li><li>Documents, recognition, Berufserlaubnis and Approbation guidance</li><li>Jobs, visa and relocation support, and physician mentorship</li></ul>
+          <p class="pnote">The slot booking fee is refundable and adjusted against the €14,000 package fee. Open till 20 December 2026.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="faq" style="padding-top:0">
     <div class="wrap faq-grid">
       <div class="sec-head rv" style="position:sticky;top:100px">
@@ -238,7 +283,7 @@ fbq('init','1387753849107574');fbq('track','PageView');
       <h2>Your next chapter starts here.</h2>
       <p>Share your medical qualification, internship status, Indian medical registration and German level. Your answers help us prepare for a conversation about programme fit.</p>
       <div class="final-actions">
-        <button type="button" class="btn btn-light" data-open-form>Register for the session <span class="dot"></span></button>
+        <button type="button" class="btn btn-light" data-open-form>Register free <span class="dot"></span></button>
       </div>
     </div>
   </section>
@@ -261,6 +306,6 @@ fbq('init','1387753849107574');fbq('track','PageView');
   <div class="dlg" id="form-content"></div>
 </dialog>
 
-<script src="site.js?v=20261201b"></script>
+<script src="site.js?v=20261201src"></script>
 </body>
 </html>
