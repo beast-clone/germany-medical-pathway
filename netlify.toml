@@ -1,2 +1,15 @@
 [build]
   publish = "."
+
+# Pricing lives on the main page now
+[[redirects]]
+  from = "/book"
+  to = "/#book"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/book.html"
+  to = "/#book"
+  status = 301
+  force = true

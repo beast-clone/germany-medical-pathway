@@ -101,7 +101,9 @@ section{padding:clamp(80px,10vw,140px) 0}
 
 /* scope strip */
 .scope{padding:0}
-.scope .box{background:var(--accent-soft);border-radius:var(--radius);padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start}
+.scope .box{background:var(--accent-soft);border-radius:var(--radius);padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.scope .box .eyebrow{margin:0;white-space:nowrap}
+.scope .box p{margin:0}
 .scope .box p{max-width:900px}
 @media(max-width:760px){.scope .box{grid-template-columns:1fr;gap:12px}}
 

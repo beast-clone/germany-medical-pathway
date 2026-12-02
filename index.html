@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Fraunces:ital,wght@1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261202r">
+<link rel="stylesheet" href="styles.css?v=20261202s">
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -229,7 +229,7 @@ fbq('init','1387753849107574');fbq('track','PageView');
           <p class="pdesc">Start German online from India, the first level of the pathway.</p>
           <div class="pprice">₹25,000</div>
           <p class="pgst">+ 18% GST · ₹29,500 total</p>
-          <a class="btn btn-dark" href="/book#plan-a1" >Join the A1 batch <span class="dot"></span></a>
+          <a class="btn btn-dark" href="https://rzp.io/rzp/goocampus-germany-a1-batch" target="_blank" rel="noopener" data-pay="plan-a1" data-val="29500">Join the A1 batch <span class="dot"></span></a>
           <ul><li>75 hours of live online A1 coaching</li><li>About three months, fully online from India</li><li>Continue to A2 and the full package when ready</li></ul>
           <p class="pnote">A1 batch only. The package fee is separate.</p>
         </div>
@@ -239,7 +239,7 @@ fbq('init','1387753849107574');fbq('track','PageView');
           <p class="pdesc">Personal guidance on your Germany pathway before you commit.</p>
           <div class="pprice">₹10,000</div>
           <p class="pgst">+ 18% GST · ₹11,800 total</p>
-          <a class="btn btn-dark" href="/book#plan-mentor" >Book mentorship <span class="dot"></span></a>
+          <a class="btn btn-dark" href="https://rzp.io/rzp/goocampus-germany-mentorship" target="_blank" rel="noopener" data-pay="plan-mentor" data-val="11800">Book mentorship <span class="dot"></span></a>
           <ul><li>Personal assessment of your goals and eligibility</li><li>Documents, recognition, Approbation, FSP and visa explained for your case</li><li>Guidance from our team and doctors working in Germany</li></ul>
           <p class="pnote">Mentorship only. The package fee is separate.</p>
         </div>
@@ -251,11 +251,16 @@ fbq('init','1387753849107574');fbq('track','PageView');
           <p class="plabel">Pay today to confirm your slot</p>
           <div class="pprice">₹25,000</div>
           <p class="pgst">+ 18% GST · ₹29,500 total</p>
-          <a class="btn btn-light" href="/book#plan-full" >Book your slot <span class="dot"></span></a>
+          <a class="btn btn-light" href="https://rzp.io/rzp/goocampus-germany-slot-booking" target="_blank" rel="noopener" data-pay="plan-full" data-val="29500">Book your slot <span class="dot"></span></a>
           <ul><li>German A1 to B2 in India (305 hours) and nine weeks of FSP preparation</li><li>Documents, recognition, Berufserlaubnis and Approbation guidance</li><li>Jobs, visa and relocation support, and physician mentorship</li></ul>
           <p class="pnote">The slot booking fee is refundable and adjusted against the €14,000 package fee. Open till 20 December 2026.</p>
         </div>
       </div>
+    
+      <div class="scope" style="margin-top:16px"><div class="box rv">
+        <span class="eyebrow" style="color:#7d1418">Also in the €14,000 package</span>
+        <p>The package also includes KP process guidance, preparation planning and study resources. Full clinical KP coaching and travel/housing/practical arrival support are optional and separately scoped.</p>
+      </div></div>
     </div>
   </section>
 
@@ -307,5 +312,9 @@ fbq('init','1387753849107574');fbq('track','PageView');
 </dialog>
 
 <script src="site.js?v=20261201src"></script>
+<script>
+/* Pricing buttons: Meta Pixel InitiateCheckout before opening Razorpay */
+document.querySelectorAll('[data-pay]').forEach(function(a){a.addEventListener('click',function(){try{if(typeof fbq==='function')fbq('track','InitiateCheckout',{value:+a.getAttribute('data-val')||0,currency:'INR',content_name:a.getAttribute('data-pay')});}catch(e){}});});
+</script>
 </body>
 </html>
