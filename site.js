@@ -63,7 +63,7 @@ const spaced = d => d.replace(/(\d{3,5})(?=(\d{3,5})$)/, '$1 ');
 
 function openForm(session){
   box.innerHTML = closeBtn + `
-    <span class="eyebrow">Register free</span>
+    <span class="eyebrow">Register for a free session</span>
     <h2 id="form-title">Save your seat.</h2>
     ${session
       ? `<p class="chosen-session">${isBatch(session) ? 'Joining the <b>Germany Career Pathway batch · starts 11 December</b>' : 'Registering for <b>' + esc(session) + '</b>'}</p><input type="hidden" name="session" form="reg" value="${esc(session)}">`
@@ -121,7 +121,7 @@ function openForm(session){
       <label class="consent" data-show="eligible"><input type="checkbox" name="consent" required> <span>I agree to GooCampus contacting me about the Germany pathway by phone, WhatsApp and email.</span></label>
 
       <p class="form-error" role="alert" hidden></p>
-      <button type="submit" class="btn btn-dark" id="reg-submit">Register free <span class="dot"></span></button>
+      <button type="submit" class="btn btn-dark" id="reg-submit">Register for the session <span class="dot"></span></button>
     </form>`;
 
   const form = document.getElementById('reg');
@@ -138,7 +138,7 @@ function openForm(session){
     show('mbbs', !!stage);
     form.querySelector('[data-from-q]').textContent = stage === 'MBBS student' ? 'Where are you studying MBBS?' : 'Where did you complete your MBBS?';
     show('eligible', !fmg);
-    document.getElementById('reg-submit').innerHTML = (fmg ? 'Submit' : 'Register free') + ' <span class="dot"></span>';
+    document.getElementById('reg-submit').innerHTML = (fmg ? 'Submit' : 'Register for the session') + ' <span class="dot"></span>';
   }
   form.addEventListener('change', update);
   update();
